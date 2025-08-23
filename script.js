@@ -1,4 +1,4 @@
-var arr = JSON.parse(localStorage.getItem("arr"))
+var arr = JSON.parse(localStorage.getItem("arr")) || []
 var k = 0
 showList()
 
