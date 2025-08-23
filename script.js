@@ -1,5 +1,7 @@
-var arr = []
+var arr = JSON.parse(localStorage.getItem("arr"))
 var k = 0
+showList()
+
 //add karwane wala function
 function addList() {
     var Input = document.getElementById("todo-input")
@@ -7,13 +9,16 @@ function addList() {
     if (Input.value === "") {
         alert("Please Add Something")
         return
-    } else {
-        arr.push(Input.value)
-        Input.value = ""
-        showList()
     }
+    arr.push(Input.value)
+    localStorage.setItem("arr", JSON.stringify(arr))
+    Input.value = ""
+    showList()
+
+
     // console.log(arr)
 }
+
 //jo add kia he use list me show karane wala function
 function showList() {
     var ul = document.getElementById("list")
@@ -30,7 +35,8 @@ function showList() {
 }
 // add list ko delete karane wala function
 function deleteList(index) {
-    arr.splice(index,1)
+    arr.splice(index, 1)
+    localStorage.setItem("arr", JSON.stringify(arr))
     showList()
 }
 // add hoe list ko edit krne k lie
@@ -52,16 +58,17 @@ function updateList() {
     var Input = document.getElementById("todo-input")
     var updateBTN = document.getElementById("update-btn")
     var addBTN = document.getElementById("add-btn")
-    if (editInput.value === "") {
-        alert("Please Update Somethings")
-        return
-    } else {
-        arr[k] = editInput.value
-        editInput.value = ""
-    }
     editInput.style.display = "none"
     Input.style.display = "inline-block"
     updateBTN.style.display = "none"
     addBTN.style.display = "inline-block"
+    if (editInput.value === "") {
+        alert("Please Update Somethings")
+        return
+    }
+    arr[k] = editInput.value
+    localStorage.setItem("arr", JSON.stringify(arr))
+    editInput.value = ""
+
     showList()
 }
